@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Money Manager - Secure Finance Management</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Login Screen -->
+    <div id="loginScreen" class="screen active">
+        <div class="login-container">
+            <div class="login-card">
+                <div class="login-header">
+                    <div class="logo">💰</div>
+                    <h1>Money Manager</h1>
+                    <p class="tagline">Secure Personal Finance Management</p>
+                </div>
+
+                <div class="login-content">
+                    <p class="security-note">🔒 Secure login powered by WSO2 Identity Server</p>
+                    
+                    <button id="loginBtn" class="btn btn-primary btn-lg">
+                        <span class="btn-icon">🔐</span>
+                        Login with Identity Server
+                    </button>
+
+                    <div class="login-footer">
+                        <small>This application uses OAuth 2.0 with OpenID Connect for secure authentication.</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dashboard Screen -->
+    <div id="dashboardScreen" class="screen">
+        <div class="dashboard-wrapper">
+            <!-- Header -->
+            <header class="dashboard-header">
+                <div class="header-left">
+                    <h1>💰 Money Manager Dashboard</h1>
+                </div>
+                <div class="header-right">
+                    <div class="user-info">
+                        <span id="userName" class="user-name">User</span>
+                        <button id="logoutBtn" class="btn btn-logout">🚪 Logout</button>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Main Content -->
+            <main class="dashboard-main">
+                <!-- Balance Cards -->
+                <section class="balance-section">
+                    <div class="balance-card total">
+                        <h3>Total Balance</h3>
+                        <p class="balance-amount" id="totalBalance">$0.00</p>
+                    </div>
+                    <div class="balance-card income">
+                        <h3>Income</h3>
+                        <p class="balance-amount" id="totalIncome">$0.00</p>
+                    </div>
+                    <div class="balance-card expense">
+                        <h3>Expenses</h3>
+                        <p class="balance-amount" id="totalExpense">$0.00</p>
+                    </div>
+                </section>
+
+                <!-- Add Transaction -->
+                <section class="transaction-input-section">
+                    <div class="card">
+                        <h2>Add Transaction</h2>
+                        <form id="transactionForm" class="form-group">
+                            <div class="form-row">
+                                <div class="form-col">
+                                    <label for="description">Description</label>
+                                    <input type="text" id="description" placeholder="e.g., Groceries, Salary" required>
+                                </div>
+                                <div class="form-col">
+                                    <label for="amount">Amount</label>
+                                    <input type="number" id="amount" placeholder="0.00" step="0.01" required>
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-col">
+                                    <label for="category">Category</label>
+                                    <select id="category" required>
+                                        <option value="food">🍔 Food</option>
+                                        <option value="transport">🚗 Transport</option>
+                                        <option value="entertainment">🎬 Entertainment</option>
+                                        <option value="utilities">💡 Utilities</option>
+                                        <option value="salary">💼 Salary</option>
+                                        <option value="bonus">🎁 Bonus</option>
+                                        <option value="other">📌 Other</option>
+                                    </select>
+                                </div>
+                                <div class="form-col">
+                                    <label for="transactionType">Type</label>
+                                    <select id="transactionType" required>
+                                        <option value="income">➕ Income</option>
+                                        <option value="expense">➖ Expense</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary btn-block">Add Transaction</button>
+                        </form>
+                    </div>
+                </section>
+
+                <!-- Transactions List -->
+                <section class="transactions-section">
+                    <div class="card">
+                        <h2>Transactions History</h2>
+                        <div id="transactionsList" class="transactions-list">
+                            <p class="empty-state">No transactions yet. Add your first transaction!</p>
+                        </div>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <!-- Loading Screen -->
+    <div id="loadingScreen" class="screen">
+        <div class="loading-container">
+            <div class="spinner"></div>
+            <p>Processing authentication...</p>
+        </div>
+    </div>
+
+    <!-- Error Screen -->
+    <div id="errorScreen" class="screen">
+        <div class="error-container">
+            <div class="error-icon">⚠️</div>
+            <h2 id="errorTitle">An Error Occurred</h2>
+            <p id="errorMessage">Something went wrong. Please try again.</p>
+            <button id="retryBtn" class="btn btn-primary">Retry</button>
+        </div>
+    </div>
+
+    <script src="config.js"></script>
+    <script src="auth.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
